@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Login | SecureGate{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow">WELCOME BACK</p>
+  <h1>Sign in to your account</h1>
+  <p class="muted">Enter your username or email and password.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="identifier">Username or email</label>
+    <input id="identifier" name="identifier" type="text" maxlength="254" autocomplete="username" value="{{ identifier }}" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" maxlength="72" autocomplete="current-password" required>
+    <button type="submit">Log in</button>
+  </form>
+  <p class="switch">Don't have an account? <a href="{{ url_for('register') }}">Create one</a></p>
+</section>
+{% endblock %}
